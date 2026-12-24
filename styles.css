@@ -1,3 +1,8 @@
+:root {
+    --purple: rgb(135, 0, 245);
+    --purple-border: rgba(111, 0, 255, 0.3);
+}
+
 body {color:rgb(255, 255, 255);
       background: linear-gradient(135deg, #0f0f1a 0%, #000000 100%);
       font-family: 'Bebas Neue', sans-serif; 
@@ -415,20 +420,40 @@ transform: translateY(0px);
             gap: 20px;
         }
 
-        .country-card {
+        .country-card,
+        .car-card {
             background: rgba(45, 48, 71, 0.8);
             border-radius: 10px;
             padding: 20px;
+            color: inherit;
+            font: inherit;
             text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s;
             cursor: pointer;
-            border: 1px solid rgba(111, 0, 255, 0.3);
+            border: 1px solid var(--purple-border);
         }
 
-        .country-card:hover {
+        .country-card:hover,
+        .car-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(111, 0, 255, 0.3);
+            box-shadow: 0 5px 15px var(--purple-border);
             border-color: #fff;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .country-card,
+            .car-card {
+                transition: none;
+            }
+        }
+
+        /* These are inside buttons, so they are spans that act like blocks */
+        .country-flag,
+        .country-name,
+        .brand-count,
+        .car-name,
+        .car-card .car-years {
+            display: block;
         }
 
         .country-flag {
@@ -436,8 +461,134 @@ transform: translateY(0px);
             margin-bottom: 10px;
         }
 
-        .country-name {
+        .country-name,
+        .car-name {
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 5px;
         }
+
+        .brand-name {
+            font-size: 1.3rem;
+            margin: 30px 0 10px;
+        }
+
+        .car-years {
+            color: #c9c9d6;
+            margin: 0;
+        }
+
+        .coming-soon {
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+/* ===========================
+   10. Car window
+   =========================== */
+
+.car-window {
+    width: min(640px, 92vw);
+    max-height: 85vh;
+    padding: 0;
+    color: #fff;
+    color-scheme: dark;
+    background: rgba(15, 15, 26, 0.85);
+    border: 1px solid var(--purple);
+    border-radius: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.car-window::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.car-window-content {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 25px;
+}
+
+/* Stays in the corner while the text scrolls */
+.car-window-close {
+    position: sticky;
+    top: 10px;
+    float: right;
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #fff;
+    background: #1a0029;
+    border: 1px solid var(--purple);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.car-window-title {
+    margin: 0 0 5px;
+}
+
+.generation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.generation-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font: inherit;
+    color: #fff;
+    background: transparent;
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.generation-btn:hover,
+.generation-btn[aria-pressed="true"] {
+    background: var(--purple);
+}
+
+.car-window-photo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.car-window-photo[hidden] {
+    display: none;
+}
+
+.car-window-summary {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.car-window-link {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    /* Anything wider than the screen makes phones zoom out, and the window ends up tiny */
+    .topnav ul {
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 50px;
+    }
+
+    .car-window {
+        width: 96vw;
+        max-width: none;
+        height: 94vh;
+        height: 94dvh; /* leaves room for the phone's address bar */
+        max-height: none;
+    }
+}

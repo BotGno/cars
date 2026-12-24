@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta chargiet="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AL</title>
 <link rel="stylesheet" href="styles.css">
@@ -37,109 +37,62 @@
 
 
         <div class="Continentpadding">
-            <h2 class="h21">Featured Automotive Brands</h1>
-                <div class="continent-selector">
-                 <button class="continent-btn" data-continent="europe">
-                <i class="continent-icon fas fa-globe-europe"></i>
-             Europe
-            </button>
-                 <button class="continent-btn" data-continent="north-america">
+            <h2 class="h21">Featured Automotive Brands</h2>
+            <div class="continent-selector">
+                <button type="button" class="continent-btn" data-continent="europe">
+                    <i class="continent-icon fas fa-globe-europe"></i>
+                    Europe
+                </button>
+                <button type="button" class="continent-btn" data-continent="north-america">
                     <i class="continent-icon fas fa-globe-americas"></i>
                     North America
                 </button>
-                <button class="continent-btn" data-continent="asia">
+                <button type="button" class="continent-btn" data-continent="asia">
                     <i class="continent-icon fas fa-globe-asia"></i>
                     Asia
                 </button>
-                <button class="continent-btn" data-continent="north-america">
+                <button type="button" class="continent-btn" data-continent="south-america">
                     <i class="continent-icon fas fa-globe-americas"></i>
-                    South America        
+                    South America
                 </button>
-                <button class="continent-btn" data-continent="africa">
+                <button type="button" class="continent-btn" data-continent="africa">
                     <i class="continent-icon fas fa-globe-africa"></i>
                     Africa
-                  <button class="continent-btn" data-continent="australia">
-                      <bdo><i class="continent-icon fas fa-globe-europe" id="REVERSE"></i> </bdo> 
-                      Australia
+                </button>
+                <button type="button" class="continent-btn" data-continent="australia">
+                    <i class="continent-icon fas fa-globe-europe" id="REVERSE"></i>
+                    Australia
+                </button>
             </div>
-
         </div>
+
         <div class="countries-display" id="europe-display">
-                       <h3 class="countries-title">European Automotive Brands</h3>
-                       <div class="countries-grid">
-                           <div class="country-card">
-                               <div class="country-flag">🇩🇪</div>
-                               <div class="country-name">Germany</div>
-                               <div class="brand-count">12 major brands</div>
-                           </div>
- 
-    <!-- More buttons -->
-</div>
-                
-                
-
-           <!-- FOGMOGMOGMOMGOGMO THIS IS RETARDED
-                <div class="bmw-models">
-                        <div class="model-card">
-                        <h3>3 Series</h3>
-                        <p>Compact Executive Car</p>
-                        </div>                      
-                    <div class="model-card" >
-                    <h3>5 Series</h3>
-                    <p>Executive Car</p>
-                    </div>
-                </div>    
-                                            
-                <div id="series3-details" class="model-details">
-                <h3>BMW 3 Series</h3>
-                <p>The BMW 3 Series is a compact executive car manufactured by BMW since 1975. It's known for its sporty handling, premium interior, and efficient engines. Available in sedan, wagon, and Gran Turismo body styles.</p>
-                <ul>
-                <li>Engine options: 2.0L turbo, 3.0L turbo</li>
-                <li>Starting price: $35,000</li>
-                <li>Fuel economy: 26-36 MPG</li>
-                </ul>
-                </div>
-                                            
-                <div id="series5-details" class="model-details">
-                <h3>BMW 5 Series</h3>
-                <p>The BMW 5 Series is an executive car that has been manufactured by BMW since 1972. It offers luxury, performance, and advanced technology in a sophisticated package.</p>
-                <ul>
-                    <li>Engine options: 2.0L turbo, 3.0L turbo, 4.4L V8</li>
-                    <li>Starting price: $55,000</li>
-                    <li>Fuel economy: 23-34 MPG</li>
-                </ul>
-                </div>  -->
-        </div>
-      
-        
-       <!--<a href="#audi-modal" class="modal-trigger">Audi</a>
-        <div id="audi-modal" class="modal">
-            <div class="modal-content">
-                <a href="#" class="close">&times;</a>
-                <h2>Audi</h2>
-                <p>Audi information goes here.</p>
+            <h3 class="countries-title">European Automotive Brands</h3>
+            <div class="countries-grid">
+                <button type="button" class="country-card" data-country="germany" aria-expanded="false" aria-controls="germany-cars">
+                    <span class="country-flag">🇩🇪</span>
+                    <span class="country-name">Germany</span>
+                    <span class="brand-count"></span>
+                </button>
             </div>
+            <div id="germany-cars" hidden></div>
         </div>
-        
-        <a href="#mercedes-modal" class="modal-trigger">Mercedes</a>
-        <div id="mercedes-modal" class="modal">
-            <div class="modal-content">
-                <a href="#" class="close">&times;</a>
-                <h2>Mercedes</h2>
-                <p>Mercedes information goes here.</p>
-            </div>
+        <p class="coming-soon" id="coming-soon" role="status"></p>
+    </main>
+
+    <dialog class="car-window" id="car-window" aria-labelledby="car-window-title">
+        <div class="car-window-content">
+            <button type="button" class="car-window-close" id="car-window-close" aria-label="Close">&times;</button>
+            <h2 class="car-window-title" id="car-window-title"></h2>
+            <p class="car-years" id="car-window-years"></p>
+            <div class="generation-buttons" id="generation-buttons"></div>
+            <p id="car-window-status" role="status"></p>
+            <button type="button" class="generation-btn" id="car-window-retry" hidden>Try again</button>
+            <img class="car-window-photo" id="car-window-photo" alt="" hidden>
+            <p class="car-window-summary" id="car-window-summary"></p>
+            <a class="car-window-link" id="car-window-link" target="_blank" rel="noopener">Read more on Wikipedia</a>
         </div>
-        --> 
-    </div>
-    </div>
-</div>
-
-<!-- TOYOTA-->
-
-
-    
-    
-</div>
+    </dialog>
 
 <div class="bgcolor">
     <section>
@@ -163,6 +116,7 @@
         <div class="scanlines"></div>
         <div class="particles" id="particles"></div>
      <script type="text/javascript" src="./script.js"></script>
+     <script src="./index.js"></script>
 
 </body>
 </html>
