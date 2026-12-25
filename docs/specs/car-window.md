@@ -6,7 +6,7 @@ a country, see its cars and read about one.
 
 ## What it should do
 - [ ] How the cars are listed is in `dials.md`.
-- [ ] Clicking a continent without cars shows "<continent> is coming soon."
+- [ ] What a country without cars shows is in `all-countries.md`.
 - [ ] Clicking a car opens a see-through window with a photo, a short summary and a
       "Read more on Wikipedia" link.
 - [ ] The window has a button for each generation. Clicking one switches the photo and text.
@@ -35,7 +35,7 @@ a country, see its cars and read about one.
 - On phones the nav wraps and the main heading is smaller. They were wider than the screen, which
   shrank the window.
 - The code is in `index.js`, because only the home page uses it. The list of cars is in
-  `cars-data.js`, so people can add cars without touching code and other pages can use it too.
+  `cars-data/`, so people can add cars without touching code and other pages can use it too.
 
 ## Open questions
 None.

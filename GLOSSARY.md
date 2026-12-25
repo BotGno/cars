@@ -9,7 +9,7 @@ The first choice a visitor makes, such as Europe. It contains countries.
 _Avoid_: Region
 
 **Country**:
-The country a brand comes from, such as Germany. It belongs to one continent.
+A country of the world, such as Germany. It belongs to one continent, and can have no brands.
 _Avoid_: Nation, market
 
 **Brand**:
