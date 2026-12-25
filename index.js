@@ -1,69 +1,5 @@
-// Home page only: the continent buttons, the country cards and the car window.
-
-// To add a car, copy a model. "page" is the last part of its Wikipedia address.
-const brandsByCountry = {
-    germany: [
-        {
-            name: 'BMW',
-            models: [
-                {
-                    name: '3 Series',
-                    years: '1975 to today',
-                    page: 'BMW_3_Series',
-                    generations: [
-                        { name: 'E21', years: '1975 to 1983', page: 'BMW_3_Series_(E21)' },
-                        { name: 'E30', years: '1982 to 1994', page: 'BMW_3_Series_(E30)' },
-                        { name: 'E36', years: '1990 to 2000', page: 'BMW_3_Series_(E36)' },
-                        { name: 'E46', years: '1997 to 2006', page: 'BMW_3_Series_(E46)' },
-                        { name: 'E90', years: '2004 to 2013', page: 'BMW_3_Series_(E90)' },
-                        { name: 'F30', years: '2011 to 2018', page: 'BMW_3_Series_(F30)' },
-                        { name: 'G20', years: '2018 to 2026', page: 'BMW_3_Series_(G20)' }
-                    ]
-                }
-            ]
-        },
-        {
-            name: 'Volkswagen',
-            models: [
-                {
-                    name: 'Golf',
-                    years: '1974 to today',
-                    page: 'Volkswagen_Golf',
-                    generations: [
-                        { name: 'Mk1', years: '1974 to 1983', page: 'Volkswagen_Golf_Mk1' },
-                        { name: 'Mk2', years: '1983 to 1992', page: 'Volkswagen_Golf_Mk2' },
-                        { name: 'Mk3', years: '1991 to 1998', page: 'Volkswagen_Golf_Mk3' },
-                        { name: 'Mk4', years: '1997 to 2006', page: 'Volkswagen_Golf_Mk4' },
-                        { name: 'Mk5', years: '2003 to 2009', page: 'Volkswagen_Golf_Mk5' },
-                        { name: 'Mk6', years: '2008 to 2013', page: 'Volkswagen_Golf_Mk6' },
-                        { name: 'Mk7', years: '2012 to 2020', page: 'Volkswagen_Golf_Mk7' },
-                        { name: 'Mk8', years: '2019 to today', page: 'Volkswagen_Golf_Mk8' }
-                    ]
-                }
-            ]
-        },
-        {
-            name: 'Porsche',
-            models: [
-                {
-                    name: '911',
-                    years: '1964 to today',
-                    page: 'Porsche_911',
-                    generations: [
-                        { name: 'Classic', years: '1964 to 1989', page: 'Porsche_911_(classic)' },
-                        { name: '930 Turbo', years: '1975 to 1989', page: 'Porsche_911_(930)' },
-                        { name: '964', years: '1989 to 1993', page: 'Porsche_911_(964)' },
-                        { name: '993', years: '1994 to 1998', page: 'Porsche_911_(993)' },
-                        { name: '996', years: '1997 to 2004', page: 'Porsche_911_(996)' },
-                        { name: '997', years: '2004 to 2013', page: 'Porsche_911_(997)' },
-                        { name: '991', years: '2011 to 2019', page: 'Porsche_911_(991)' },
-                        { name: '992', years: '2019 to today', page: 'Porsche_911_(992)' }
-                    ]
-                }
-            ]
-        }
-    ]
-};
+// Home page only: the continent dials, the car rows and the car window.
+// The cars themselves are in cars-data.js.
 
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -78,59 +14,44 @@ function createButton(className, text) {
     return button;
 }
 
-// ---------- Continents ----------
+// ---------- Continents and their cars ----------
 
-const continentButtons = document.querySelectorAll('.continent-btn');
+const dialButtons = document.querySelectorAll('.dial-btn');
+const countryList = document.getElementById('country-list');
 const comingSoon = document.getElementById('coming-soon');
 
-function showContinent(button) {
-    continentButtons.forEach(other => other.classList.toggle('active', other === button));
-
-    const display = document.getElementById(`${button.dataset.continent}-display`);
-    document.querySelectorAll('.countries-display').forEach(other => {
-        other.classList.toggle('active', other === display);
-    });
-
-    comingSoon.textContent = display ? '' : `${button.textContent.trim()} is coming soon.`;
-}
-
-continentButtons.forEach(button => {
-    button.addEventListener('click', () => showContinent(button));
-});
-showContinent(document.querySelector('[data-continent="europe"]'));
-
-// ---------- Countries and their cars ----------
-
-function createCarCard(brand, model) {
-    const card = createButton('car-card', '');
-    card.append(
+function createCarRow(brand, model) {
+    const row = createButton('car-row', '');
+    row.append(
+        createElement('span', 'car-brand', brand.name),
         createElement('span', 'car-name', model.name),
         createElement('span', 'car-years', model.years)
     );
-    card.addEventListener('click', () => openCarWindow(brand, model));
-    return card;
+    row.addEventListener('click', () => openCarWindow(brand, model));
+    return row;
 }
 
-function fillCountryCars(container, brands) {
-    brands.forEach(brand => {
-        const grid = createElement('div', 'countries-grid', '');
-        brand.models.forEach(model => grid.append(createCarCard(brand, model)));
-        container.append(createElement('h4', 'brand-name', brand.name), grid);
+function createCountry(country) {
+    const section = createElement('section', 'country', '');
+    section.append(createElement('h2', 'country-name', `${country.flag} ${country.name}`));
+    country.brands.forEach(brand => {
+        brand.models.forEach(model => section.append(createCarRow(brand, model)));
     });
+    return section;
 }
 
-document.querySelectorAll('.country-card').forEach(card => {
-    const country = card.dataset.country;
-    const cars = document.getElementById(`${country}-cars`);
+function showContinent(button) {
+    dialButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
 
-    card.querySelector('.brand-count').textContent = `${brandsByCountry[country].length} brands`;
-    fillCountryCars(cars, brandsByCountry[country]);
+    const found = countries.filter(country => country.continent === button.dataset.continent);
+    countryList.replaceChildren(...found.map(createCountry));
+    comingSoon.textContent = found.length > 0 ? '' : `${button.textContent.trim()} is coming soon.`;
+}
 
-    card.addEventListener('click', () => {
-        cars.hidden = !cars.hidden;
-        card.setAttribute('aria-expanded', String(!cars.hidden));
-    });
+dialButtons.forEach(button => {
+    button.addEventListener('click', () => showContinent(button));
 });
+showContinent(document.querySelector('[data-continent="europe"]'));
 
 // ---------- Car window ----------
 
@@ -140,6 +61,7 @@ const carYears = document.getElementById('car-window-years');
 const generationButtons = document.getElementById('generation-buttons');
 const carStatus = document.getElementById('car-window-status');
 const retryButton = document.getElementById('car-window-retry');
+const photoFrame = document.getElementById('car-window-frame');
 const carPhoto = document.getElementById('car-window-photo');
 const carSummary = document.getElementById('car-window-summary');
 const wikipediaLink = document.getElementById('car-window-link');
@@ -152,6 +74,9 @@ let currentEntry = null;
 
 // Counts up on every request, so we can tell when an answer is no longer the newest one.
 let latestRequest = 0;
+
+// Used when the bigger photo doesn't exist. Empty once we've tried it.
+let smallPhoto = '';
 
 async function loadPage(page) {
     if (loadedPages.has(page)) {
@@ -169,11 +94,12 @@ async function loadPage(page) {
 
 function showPhoto(content, title) {
     if (!content.thumbnail) {
+        photoFrame.hidden = true;
         return;
     }
-    carPhoto.src = content.thumbnail.source;
-    carPhoto.width = content.thumbnail.width;
-    carPhoto.height = content.thumbnail.height;
+    // Wikipedia gives a 330 pixel photo, which looks blurry here. The size is part of its address.
+    smallPhoto = content.thumbnail.source;
+    carPhoto.src = smallPhoto.replace(/\/\d+px-/, '/500px-');
     carPhoto.alt = title;
     carPhoto.hidden = false;
 }
@@ -189,6 +115,7 @@ async function showEntry(entry) {
     // Clear the last car, so its photo never sits next to this car's name.
     carPhoto.hidden = true;
     carPhoto.removeAttribute('src');
+    photoFrame.hidden = false;
     carSummary.textContent = '';
     retryButton.hidden = true;
     carStatus.textContent = 'Loading...';
@@ -206,6 +133,7 @@ async function showEntry(entry) {
         if (thisRequest !== latestRequest) {
             return;
         }
+        photoFrame.hidden = true;
         carStatus.textContent = "Couldn't load this right now.";
         retryButton.hidden = false;
     }
@@ -251,7 +179,12 @@ document.getElementById('car-window-close').addEventListener('click', () => carW
 retryButton.addEventListener('click', () => showEntry(currentEntry));
 
 carPhoto.addEventListener('error', () => {
-    carPhoto.hidden = true;
+    if (smallPhoto) {
+        carPhoto.src = smallPhoto;
+        smallPhoto = '';
+        return;
+    }
+    photoFrame.hidden = true;
     carStatus.textContent = "Couldn't load the photo.";
 });
 

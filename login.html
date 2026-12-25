@@ -3,94 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoStory - Automotive Industry Portal</title>
-<link rel="stylesheet" href="styles.css">
+    <title>Log in | AutoLegacy</title>
+    <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
-
-
     <header>
-        <!-- <img src="https://cdn-icons-png.flaticon.com/512/745/745132.png" alt="Autohistory Logo"> -->
+        <nav class="site-nav" aria-label="Main menu">
+            <a class="nav-link" href="./index.html">Home</a>
+            <a class="nav-link" href="./about.html">About the project</a>
+            <a class="nav-link nav-link-right" href="./login.html" aria-current="page">Login</a>
+            <a class="nav-link" href="./register.html">Register</a>
+        </nav>
     </header>
-    <nav class="topnav">
-        <ul>
-            <li><a href="./index.html" class="nav-link"><b>HOME</b></a></li>
-            <li><a href="./about.html" class="nav-link">ABOUT ME</a></li>
-            <li><a href="./cars.html" class="nav-link">CARS</a></li>
-            <li><a href="./news.html" class="nav-link">AUTO NEWS</a></li>
-            <li><a href="./contact.html" class="nav-link">CONTACT US</a></li>
-            <li class="right-nav"><a href="./login.html" class="nav-link">Login</a></li>
-            <li><a href="./register.html" class="nav-link">Register</a></li>
-        </ul>
-    </nav>
-    <h1 id="main-title">AutoLegacy</h1>
 
-    <h2 class="user-greeting">Welcome back!</h2>  
+    <main>
+        <h1 class="site-title">AutoLegacy</h1>
+        <p class="user-greeting">Welcome back!</p>
 
-        
-        
-        <div class="modal register-modal">
-            <div class="modal-content">
-                <h2>Log in</h2>
-                <form onsubmit="return fakeLogin(event)">  
-                    <!-- Username field -->
-                    <br>
-                    <input type="text" id="username" name="username" placeholder="Username or Email"><br>
-                    <!-- Password field -->
-                    <br>
-                    <input type="password" id="password" name="password" placeholder="Password"><br>
-                     <!-- Submit button -->
-               <button type="submit" id="sign-up-button">Log in</button>
+        <section class="form-card">
+            <h2 class="form-title">Log in</h2>
+            <form onsubmit="return fakeLogin(event)">
+                <label class="form-label" for="username">Username or Email</label>
+                <input class="form-input" type="text" id="username" name="username">
 
-                <script type="text/javascript" src="./script.js"></script>
-                
-                </form>
-            </div>
-        </div>
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-</div>
-<hr>
-<div class="bgcolor">
-    <section>
-        <h2 class="h21">What You'll Discover</h2>
-        <ul class="discovery-list">
-            <li>Historical milestones of automotive brands</li>
-            <li>Technical specifications of iconic models</li>
-            <li>Innovations that shaped the industry</li>
-            <li>Design evolution through the decades</li>
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" type="password" id="password" name="password">
+
+                <button class="button" type="submit">Log in</button>
+            </form>
         </section>
-        <footer class="truecopyright">
-            <p>&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
-            <p>Explore. Discover. Drive.</p>
-        </footer>
-        
-        
-        <!-- Particle background ALSO IS THE REASON FOR GAPS-->
-        
-        
-                <div class="shadow-layer"></div>
-        <div class="scanlines"></div>
-        <div class="particles" id="particles"></div>
-     <script type="text/javascript" src="./script.js"></script>
+    </main>
 
+    <footer class="site-footer">
+        <p class="footer-line">&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
+        <p class="footer-line">Explore. Discover. Drive.</p>
+    </footer>
+
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <script src="./script.js?v=3"></script>
 </body>
 </html>

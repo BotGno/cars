@@ -30,10 +30,8 @@ Static car-history site. Shared beginner project, several people push to it.
 Every push to `main` goes live, including this file. Work on a branch; no secrets in the repo.
 
 # Next up
-- More countries and brands for the car window. The list is at the top of `index.js`.
+- More countries and brands for the car window. The list is in `cars-data.js`.
+- Build `cars.html`, `news.html` and `contact.html`. Add each one to the menu on every page when it's done.
 
 # Known bugs (delete when fixed)
-- Particles never stop and are far too many: the code is in `script.js` twice, and
-  `login.html` loads the script twice.
 - `register.html` never checks that the passwords match.
-- `cars.html`, `news.html` and `contact.html` are linked but don't exist.

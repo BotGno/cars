@@ -19,6 +19,8 @@ Applies to new code and to code you change. Existing code gets fixed as we touch
 - Class names in `kebab-case`: `.country-card`.
 - One block per selector. Search `styles.css` before adding a new one.
 - Colours used more than once become variables in `:root`.
+- When you change a stylesheet or script, raise its `?v=` number on every page that loads it. Otherwise browsers
+  can show the new page with the old file.
 
 ## JavaScript
 - `const` by default, `let` if it changes, never `var`. Names in `camelCase`.
