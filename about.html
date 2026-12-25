@@ -1,52 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta chargiet="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoStory - Automotive Industry Portal</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>About the project | AutoLegacy</title>
+    <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
+    <header>
+        <nav class="site-nav" aria-label="Main menu">
+            <a class="nav-link" href="./index.html">Home</a>
+            <a class="nav-link" href="./about.html" aria-current="page">About the project</a>
+            <a class="nav-link nav-link-right" href="./login.html">Login</a>
+            <a class="nav-link" href="./register.html">Register</a>
+        </nav>
+    </header>
 
-
-
-    <nav class="topnav">
-        <ul>
-            <li><a href="./index.html" class="nav-link">HOME</a></li>
-            <li><a href="./about.html" class="nav-link">ABOUT ME</a></li>
-            <li><a href="./cars.html" class="nav-link">CARS</a></li>
-            <li><a href="./news.html" class="nav-link">AUTO NEWS</a></li>
-            <li><a href="./contact.html" class="nav-link">CONTACT US</a></li>
-            <li class="right-nav"><a href="./login.html" class="nav-link">Login</a></li>
-            <li><a href="./register.html" class="nav-link">Register</a></li>
-        </ul>
-    </nav>
-
-
-
-<hr>
-<div class="bgcolor">
-    <section>
-        <h2 class="h21">What You'll Discover</h2>
+    <main>
+        <h1 class="site-title">AutoLegacy</h1>
+        <h2 class="subtitle">What You'll Discover</h2>
         <ul class="discovery-list">
-            <li>Historical milestones of automotive brands</li>
-            <li>Technical specifications of iconic models</li>
-            <li>Innovations that shaped the industry</li>
-            <li>Design evolution through the decades</li>
-        </section>
-        <footer class="truecopyright">
-            <p>&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
-            <p>Explore. Discover. Drive.</p>
-        </footer>
-        
-        
-        <!-- Particle background ALSO IS THE REASON FOR GAPS-->
-        
-        
-                <div class="shadow-layer"></div>
-        <div class="scanlines"></div>
-        <div class="particles" id="particles"></div>
-     <script type="text/javascript" src="./script.js"></script>
+            <li class="discovery-item">Historical milestones of automotive brands</li>
+            <li class="discovery-item">Technical specifications of iconic models</li>
+            <li class="discovery-item">Innovations that shaped the industry</li>
+            <li class="discovery-item">Design evolution through the decades</li>
+        </ul>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-line">&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
+        <p class="footer-line">Explore. Discover. Drive.</p>
+    </footer>
+
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <script src="./script.js?v=3"></script>
 </body>
 </html>

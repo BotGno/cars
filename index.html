@@ -1,168 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta chargiet="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AL</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>AutoLegacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
+    <header>
+        <nav class="site-nav" aria-label="Main menu">
+            <a class="nav-link" href="./index.html" aria-current="page">Home</a>
+            <a class="nav-link" href="./about.html">About the project</a>
+            <a class="nav-link nav-link-right" href="./login.html">Login</a>
+            <a class="nav-link" href="./register.html">Register</a>
+        </nav>
+    </header>
 
+    <main>
+        <h1 class="site-title">AutoLegacy</h1>
+        <p class="subtitle">Explore the World of Automotive Excellence</p>
 
+        <div class="intro">
+            <p class="intro-line"><span class="intro-text">This is our first project</span></p>
+            <p class="intro-line intro-note"><span class="intro-text">Enjoy the history lesson</span></p>
+        </div>
 
-    <nav class="topnav">
-        <ul>
-            <li><a href="./index.html" class="nav-link">HOME</a></li>
-            <li><a href="./about.html" class="nav-link">ABOUT THE PROJECT</a></li>
-            <li><a href="./cars.html" class="nav-link">CARS</a></li>
-            <li><a href="./news.html" class="nav-link">AUTO NEWS</a></li>
-            <li><a href="./contact.html" class="nav-link">CONTACT US</a></li>
-            <li class="right-nav"><a href="./login.html" class="nav-link">LOGIN</a></li>
-            <li><a href="./register.html" class="nav-link">REGISTER</a></li>
-        </ul>
-    </nav>
-
-
-    
-     <main>  
-        <header class="main-title">
-            <!-- <img src="https://cdn-icons-png.flaticon.com/512/745/745132.png" alt="Autohistory Logo"> -->
-            <h1 class="logo">AutoLegacy</h1>
-            <h2 class="h21">Explore the World of Automotive Excellence</h2>
-            <p>Discover the history, innovation, and engineering marvels from the world's most renowned automotive manufacturers.</p>
-             </header>
-<div class="texts"><p>This is our first project</p> 
-    <p>Enjoy the history lession</p></div>
-
-
-        <div class="Continentpadding">
-            <h2 class="h21">Featured Automotive Brands</h1>
-                <div class="continent-selector">
-                 <button class="continent-btn" data-continent="europe">
-                <i class="continent-icon fas fa-globe-europe"></i>
-             Europe
+        <div class="dials">
+            <button type="button" class="dial-btn" data-continent="europe" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-europe" aria-hidden="true"></i>
+                </span>
+                Europe
             </button>
-                 <button class="continent-btn" data-continent="north-america">
-                    <i class="continent-icon fas fa-globe-americas"></i>
-                    North America
-                </button>
-                <button class="continent-btn" data-continent="asia">
-                    <i class="continent-icon fas fa-globe-asia"></i>
-                    Asia
-                </button>
-                <button class="continent-btn" data-continent="north-america">
-                    <i class="continent-icon fas fa-globe-americas"></i>
-                    South America        
-                </button>
-                <button class="continent-btn" data-continent="africa">
-                    <i class="continent-icon fas fa-globe-africa"></i>
-                    Africa
-                  <button class="continent-btn" data-continent="australia">
-                      <bdo><i class="continent-icon fas fa-globe-europe" id="REVERSE"></i> </bdo> 
-                      Australia
+            <button type="button" class="dial-btn" data-continent="north-america" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-americas" aria-hidden="true"></i>
+                </span>
+                North America
+            </button>
+            <button type="button" class="dial-btn" data-continent="asia" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-asia" aria-hidden="true"></i>
+                </span>
+                Asia
+            </button>
+            <button type="button" class="dial-btn" data-continent="south-america" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-americas" aria-hidden="true"></i>
+                </span>
+                South America
+            </button>
+            <button type="button" class="dial-btn" data-continent="africa" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-africa" aria-hidden="true"></i>
+                </span>
+                Africa
+            </button>
+            <button type="button" class="dial-btn" data-continent="australia" aria-pressed="false">
+                <span class="dial">
+                    <span class="dial-needle"></span>
+                    <i class="dial-globe fas fa-globe-europe dial-globe-flipped" aria-hidden="true"></i>
+                </span>
+                Australia
+            </button>
+        </div>
+
+        <div id="country-list"></div>
+        <p class="coming-soon" id="coming-soon" role="status"></p>
+
+        <p class="welcome-text">Discover the history, innovation, and engineering marvels from the world's most renowned automotive manufacturers.</p>
+    </main>
+
+    <dialog class="car-window" id="car-window" aria-labelledby="car-window-title">
+        <div class="car-window-content">
+            <button type="button" class="car-window-close" id="car-window-close" aria-label="Close">&times;</button>
+            <div class="car-window-frame" id="car-window-frame">
+                <img class="car-window-photo" id="car-window-photo" alt="" hidden>
             </div>
-
-        </div>
-        <div class="countries-display" id="europe-display">
-                       <h3 class="countries-title">European Automotive Brands</h3>
-                       <div class="countries-grid">
-                           <div class="country-card">
-                               <div class="country-flag">🇩🇪</div>
-                               <div class="country-name">Germany</div>
-                               <div class="brand-count">12 major brands</div>
-                           </div>
- 
-    <!-- More buttons -->
-</div>
-                
-                
-
-           <!-- FOGMOGMOGMOMGOGMO THIS IS RETARDED
-                <div class="bmw-models">
-                        <div class="model-card">
-                        <h3>3 Series</h3>
-                        <p>Compact Executive Car</p>
-                        </div>                      
-                    <div class="model-card" >
-                    <h3>5 Series</h3>
-                    <p>Executive Car</p>
-                    </div>
-                </div>    
-                                            
-                <div id="series3-details" class="model-details">
-                <h3>BMW 3 Series</h3>
-                <p>The BMW 3 Series is a compact executive car manufactured by BMW since 1975. It's known for its sporty handling, premium interior, and efficient engines. Available in sedan, wagon, and Gran Turismo body styles.</p>
-                <ul>
-                <li>Engine options: 2.0L turbo, 3.0L turbo</li>
-                <li>Starting price: $35,000</li>
-                <li>Fuel economy: 26-36 MPG</li>
-                </ul>
-                </div>
-                                            
-                <div id="series5-details" class="model-details">
-                <h3>BMW 5 Series</h3>
-                <p>The BMW 5 Series is an executive car that has been manufactured by BMW since 1972. It offers luxury, performance, and advanced technology in a sophisticated package.</p>
-                <ul>
-                    <li>Engine options: 2.0L turbo, 3.0L turbo, 4.4L V8</li>
-                    <li>Starting price: $55,000</li>
-                    <li>Fuel economy: 23-34 MPG</li>
-                </ul>
-                </div>  -->
-        </div>
-      
-        
-       <!--<a href="#audi-modal" class="modal-trigger">Audi</a>
-        <div id="audi-modal" class="modal">
-            <div class="modal-content">
-                <a href="#" class="close">&times;</a>
-                <h2>Audi</h2>
-                <p>Audi information goes here.</p>
+            <div class="car-window-text">
+                <h2 class="car-window-title" id="car-window-title"></h2>
+                <p class="car-years" id="car-window-years"></p>
+                <div class="generation-buttons" id="generation-buttons"></div>
+                <p id="car-window-status" role="status"></p>
+                <button type="button" class="generation-btn" id="car-window-retry" hidden>Try again</button>
+                <p class="car-window-summary" id="car-window-summary"></p>
+                <a class="car-window-link" id="car-window-link" target="_blank" rel="noopener">Read more on Wikipedia</a>
             </div>
         </div>
-        
-        <a href="#mercedes-modal" class="modal-trigger">Mercedes</a>
-        <div id="mercedes-modal" class="modal">
-            <div class="modal-content">
-                <a href="#" class="close">&times;</a>
-                <h2>Mercedes</h2>
-                <p>Mercedes information goes here.</p>
-            </div>
-        </div>
-        --> 
-    </div>
-    </div>
-</div>
+    </dialog>
 
-<!-- TOYOTA-->
+    <footer class="site-footer">
+        <p class="footer-line">&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
+        <p class="footer-line">Explore. Discover. Drive.</p>
+    </footer>
 
+    <div class="particles" id="particles" aria-hidden="true"></div>
 
-    
-    
-</div>
-
-<div class="bgcolor">
-    <section>
-        <h2 class="h21">What You'll Discover</h2>
-        <ul class="discovery-list">
-            <li>Historical milestones of automotive brands</li>
-            <li>Technical specifications of iconic models</li>
-            <li>Innovations that shaped the industry</li>
-            <li>Design evolution through the decades</li>
-        </section>
-        <footer class="truecopyright">
-            <p>&copy; 2025 AutoLegacy - Automotive Industry Portal. All rights reserved.</p>
-            <p>Explore. Discover. Drive.</p>
-        </footer>
-        
-        
-        <!-- Particle background ALSO IS THE REASON FOR GAPS-->
-        
-        
-                <div class="shadow-layer"></div>
-        <div class="scanlines"></div>
-        <div class="particles" id="particles"></div>
-     <script type="text/javascript" src="./script.js"></script>
-
+    <script src="./script.js?v=3"></script>
+    <script src="./cars-data.js?v=3"></script>
+    <script src="./index.js?v=3"></script>
 </body>
 </html>
