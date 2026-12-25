@@ -30,7 +30,8 @@ Static car-history site. Shared beginner project, several people push to it.
 Every push to `main` goes live, including this file. Work on a branch; no secrets in the repo.
 
 # Next up
-- More countries and brands for the car window. The list is in `cars-data.js`.
+- Cars for the countries in `cars-data/`. The rules and tasks are in `docs/specs/all-countries.md`.
+  After changing pages there, run `node .claude/check-wiki.js` too.
 - Build `cars.html`, `news.html` and `contact.html`. Add each one to the menu on every page when it's done.
 
 # Known bugs (delete when fixed)

@@ -1,5 +1,5 @@
-// Home page only: the continent dials, the car rows and the car window.
-// The cars themselves are in cars-data.js.
+// Home page only: the continent dials, the country buttons, the car rows and the car window.
+// The countries and cars themselves are in the cars-data folder, one file per continent.
 
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -14,11 +14,19 @@ function createButton(className, text) {
     return button;
 }
 
-// ---------- Continents and their cars ----------
+// Lights up the picked button of a group and turns the others off.
+function markPicked(buttons, picked) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === picked)));
+}
+
+// ---------- Continents, countries and their cars ----------
+
+const countries = [...africa, ...asia, ...europe, ...northAmerica, ...oceania, ...southAmerica];
 
 const dialButtons = document.querySelectorAll('.dial-btn');
-const countryList = document.getElementById('country-list');
-const comingSoon = document.getElementById('coming-soon');
+const countryButtons = document.getElementById('country-buttons');
+const countryView = document.getElementById('country-view');
+const countryNote = document.getElementById('country-note');
 
 function createCarRow(brand, model) {
     const row = createButton('car-row', '');
@@ -27,25 +35,44 @@ function createCarRow(brand, model) {
         createElement('span', 'car-name', model.name),
         createElement('span', 'car-years', model.years)
     );
-    row.addEventListener('click', () => openCarWindow(brand, model));
+    row.addEventListener('click', () => openModel(brand, model));
     return row;
 }
 
 function createCountry(country) {
     const section = createElement('section', 'country', '');
-    section.append(createElement('h2', 'country-name', `${country.flag} ${country.name}`));
+    const aboutButton = createButton('small-btn about-btn', `About ${country.name}`);
+    aboutButton.addEventListener('click', () => openCountry(country));
+    section.append(createElement('h2', 'country-name', `${country.flag} ${country.name}`), aboutButton);
     country.brands.forEach(brand => {
         brand.models.forEach(model => section.append(createCarRow(brand, model)));
     });
     return section;
 }
 
-function showContinent(button) {
-    dialButtons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+function showCountry(country, button) {
+    markPicked(countryButtons.querySelectorAll('button'), button);
+    countryView.replaceChildren(createCountry(country));
+    countryNote.textContent = country.brands.length > 0 ? '' : `No cars from ${country.name} yet.`;
+}
 
-    const found = countries.filter(country => country.continent === button.dataset.continent);
-    countryList.replaceChildren(...found.map(createCountry));
-    comingSoon.textContent = found.length > 0 ? '' : `${button.textContent.trim()} is coming soon.`;
+function createCountryButton(country) {
+    const button = createButton('small-btn', `${country.flag} ${country.name}`);
+    button.addEventListener('click', () => showCountry(country, button));
+    return button;
+}
+
+function showContinent(dial) {
+    markPicked(dialButtons, dial);
+
+    const found = countries.filter(country => country.continent === dial.dataset.continent);
+    const withCars = found.filter(country => country.brands.length > 0);
+    const withoutCars = found.filter(country => country.brands.length === 0);
+    const sorted = [...withCars, ...withoutCars];
+    const buttons = sorted.map(createCountryButton);
+    countryButtons.replaceChildren(...buttons);
+    countryButtons.scrollTop = 0;
+    showCountry(sorted[0], buttons[0]);
 }
 
 dialButtons.forEach(button => {
@@ -140,26 +167,38 @@ async function showEntry(entry) {
 }
 
 function createGenerationButton(label, entry) {
-    const button = createButton('generation-btn', label);
+    const button = createButton('small-btn', label);
     button.addEventListener('click', () => {
-        selectGenerationButton(button);
+        markPicked(generationButtons.querySelectorAll('button'), button);
         showEntry(entry);
     });
     return button;
 }
 
-function selectGenerationButton(selected) {
-    generationButtons.querySelectorAll('button').forEach(button => {
-        button.setAttribute('aria-pressed', String(button === selected));
-    });
+function openCarWindow(entry) {
+    carWindow.showModal();
+    carWindow.scrollTop = 0;
+    showEntry(entry);
 }
 
-function openCarWindow(brand, model) {
+function openCountry(country) {
+    // Often a flag or coat of arms, so show all of it instead of filling the frame.
+    carPhoto.classList.add('car-window-photo-whole');
+    generationButtons.replaceChildren();
+    openCarWindow({ title: country.name, years: '', page: country.page });
+}
+
+function openModel(brand, model) {
     const modelTitle = `${brand.name} ${model.name}`;
     const overview = { title: modelTitle, years: model.years, page: model.page };
     const overviewButton = createGenerationButton('Overview', overview);
 
-    generationButtons.replaceChildren(overviewButton);
+    carPhoto.classList.remove('car-window-photo-whole');
+    generationButtons.replaceChildren();
+    // Without generations there is nothing to switch to, so the Overview button isn't needed either.
+    if (model.generations.length > 0) {
+        generationButtons.append(overviewButton);
+    }
     model.generations.forEach(generation => {
         const entry = {
             title: `${modelTitle} ${generation.name}`,
@@ -169,10 +208,8 @@ function openCarWindow(brand, model) {
         generationButtons.append(createGenerationButton(generation.name, entry));
     });
 
-    selectGenerationButton(overviewButton);
-    carWindow.showModal();
-    carWindow.scrollTop = 0;
-    showEntry(overview);
+    markPicked(generationButtons.querySelectorAll('button'), overviewButton);
+    openCarWindow(overview);
 }
 
 document.getElementById('car-window-close').addEventListener('click', () => carWindow.close());

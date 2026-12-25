@@ -119,6 +119,22 @@ main {
 }
 
 /* Sits behind the page. Hiding what sticks out stops the page from scrolling sideways. */
+.small-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font: inherit;
+    color: #fff;
+    background: transparent;
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.small-btn:hover,
+.small-btn[aria-pressed="true"] {
+    background: var(--purple);
+}
+
 .particles {
     position: fixed;
     inset: 0;
@@ -285,15 +301,26 @@ main {
     transform: scaleX(-1);
 }
 
+.country-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 34px;
+}
+
 .country {
-    margin-bottom: 40px;
+    text-align: center;
     animation: appear 0.4s ease-out;
 }
 
 .country-name {
     margin: 0 0 14px;
     font-size: 1.5rem;
-    text-align: center;
+}
+
+.about-btn {
+    margin-bottom: 24px;
 }
 
 .car-row {
@@ -349,7 +376,7 @@ main {
     text-align: right;
 }
 
-.coming-soon {
+.country-note {
     margin: 0 0 40px;
     font-size: 1.5rem;
     font-weight: bold;
@@ -518,6 +545,10 @@ main {
     object-fit: cover;
 }
 
+.car-window-photo-whole {
+    object-fit: contain;
+}
+
 .car-window-frame[hidden],
 .car-window-photo[hidden] {
     display: none;
@@ -538,22 +569,6 @@ main {
     flex-wrap: wrap;
     gap: 8px;
     margin: 20px 0;
-}
-
-.generation-btn {
-    min-height: 40px;
-    padding: 8px 14px;
-    font: inherit;
-    color: #fff;
-    background: transparent;
-    border: 1px solid var(--purple);
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.generation-btn:hover,
-.generation-btn[aria-pressed="true"] {
-    background: var(--purple);
 }
 
 .car-window-summary {
@@ -598,6 +613,14 @@ main {
 
     .dial-globe {
         font-size: 2.4rem;
+    }
+
+    /* Scrolls on its own, or 54 countries would push the cars far down. Half a row shows at the
+       bottom, so you can see there is more. */
+    .country-buttons {
+        max-height: 212px;
+        padding: 4px;
+        overflow-y: auto;
     }
 
     /* The model name gets its own line, with the brand and years under it */

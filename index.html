@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AutoLegacy</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="./styles.css?v=4">
+    <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
     <header>
@@ -62,17 +62,18 @@
                 </span>
                 Africa
             </button>
-            <button type="button" class="dial-btn" data-continent="australia" aria-pressed="false">
+            <button type="button" class="dial-btn" data-continent="oceania" aria-pressed="false">
                 <span class="dial">
                     <span class="dial-needle"></span>
                     <i class="dial-globe fas fa-globe-europe dial-globe-flipped" aria-hidden="true"></i>
                 </span>
-                Australia
+                Oceania
             </button>
         </div>
 
-        <div id="country-list"></div>
-        <p class="coming-soon" id="coming-soon" role="status"></p>
+        <div class="country-buttons" id="country-buttons" role="group" aria-label="Countries"></div>
+        <div id="country-view"></div>
+        <p class="country-note" id="country-note" role="status"></p>
 
         <p class="welcome-text">Discover the history, innovation, and engineering marvels from the world's most renowned automotive manufacturers.</p>
     </main>
@@ -88,7 +89,7 @@
                 <p class="car-years" id="car-window-years"></p>
                 <div class="generation-buttons" id="generation-buttons"></div>
                 <p id="car-window-status" role="status"></p>
-                <button type="button" class="generation-btn" id="car-window-retry" hidden>Try again</button>
+                <button type="button" class="small-btn" id="car-window-retry" hidden>Try again</button>
                 <p class="car-window-summary" id="car-window-summary"></p>
                 <a class="car-window-link" id="car-window-link" target="_blank" rel="noopener">Read more on Wikipedia</a>
             </div>
@@ -103,7 +104,12 @@
     <div class="particles" id="particles" aria-hidden="true"></div>
 
     <script src="./script.js?v=3"></script>
-    <script src="./cars-data.js?v=3"></script>
-    <script src="./index.js?v=3"></script>
+    <script src="./cars-data/africa.js?v=1"></script>
+    <script src="./cars-data/asia.js?v=1"></script>
+    <script src="./cars-data/europe.js?v=1"></script>
+    <script src="./cars-data/north-america.js?v=1"></script>
+    <script src="./cars-data/oceania.js?v=1"></script>
+    <script src="./cars-data/south-america.js?v=1"></script>
+    <script src="./index.js?v=4"></script>
 </body>
 </html>
