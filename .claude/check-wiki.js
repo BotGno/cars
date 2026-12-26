@@ -76,7 +76,8 @@ async function main() {
         if (start > 0) {
             await wait(pauseSeconds);
         }
-        problems.push(...findProblems(await askWikipedia(pages.slice(start, start + pagesPerRequest))));
+        const answer = await askWikipedia(pages.slice(start, start + pagesPerRequest));
+        problems.push(...findProblems(answer));
     }
 
     problems.forEach(problem => console.error(problem));
