@@ -8,7 +8,7 @@ read about the country's car history even if it never built any.
 - [x] Picking a dial shows a button with flag and name for every country on that continent.
 - [x] Countries with cars come first, then the ones without. Both groups are in alphabetical order.
 - [x] The first country with cars is already picked, so cars still show right away.
-- [x] Picking a country shows its car rows below, like Germany has now.
+- [x] Picking a country shows its cars below. How they look is in `dials.md`.
 - [x] A country without cars shows "No cars from <country> yet."
 - [x] Every country has an "About <country>" button. It opens the car window with the Wikipedia photo,
       summary and link.

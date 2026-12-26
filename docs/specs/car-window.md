@@ -16,7 +16,7 @@ a country, see its cars and read about one.
       button.
 - [ ] If only the photo doesn't load, the text stays and the visitor sees "Couldn't load the photo."
 - [ ] Switching back to something already loaded doesn't ask Wikipedia again.
-- [ ] On phones the window fills the whole screen and scrolls inside.
+- [ ] On phones the window is a card almost as wide as the screen. Long text scrolls inside it.
 - [ ] The about, login and register pages load without the continent error.
 
 ## Not included
