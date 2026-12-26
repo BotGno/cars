@@ -5,17 +5,17 @@ Only Germany is on the site. Visitors should be able to pick any country in the 
 read about the country's car history even if it never built any.
 
 ## What it should do
-- [ ] Picking a dial shows a button with flag and name for every country on that continent.
-- [ ] Countries with cars come first, then the ones without. Both groups are in alphabetical order.
-- [ ] The first country with cars is already picked, so cars still show right away.
-- [ ] Picking a country shows its car rows below, like Germany has now.
-- [ ] A country without cars shows "No cars from <country> yet."
-- [ ] Every country has an "About <country>" button. It opens the car window with the Wikipedia photo,
+- [x] Picking a dial shows a button with flag and name for every country on that continent.
+- [x] Countries with cars come first, then the ones without. Both groups are in alphabetical order.
+- [x] The first country with cars is already picked, so cars still show right away.
+- [x] Picking a country shows its car rows below, like Germany has now.
+- [x] A country without cars shows "No cars from <country> yet."
+- [x] Every country has an "About <country>" button. It opens the car window with the Wikipedia photo,
       summary and link.
-- [ ] The Australia dial is called Oceania, so New Zealand and Fiji have a place.
-- [ ] All 197 countries are there, and each one is on one continent only.
-- [ ] Every Wikipedia page in the data exists and is about the right thing.
-- [ ] No page scrolls sideways on a phone, also with 54 country buttons.
+- [x] The Australia dial is called Oceania, so New Zealand and Fiji have a place.
+- [x] All 197 countries are there, and each one is on one continent only.
+- [x] Every Wikipedia page in the data exists and is about the right thing.
+- [x] No page scrolls sideways on a phone, also with 54 country buttons.
 
 ## Not included
 - Every car ever made. See the limits under Decisions.
@@ -27,7 +27,8 @@ read about the country's car history even if it never built any.
 - Countries first, then cars. The country list is quick, and it fixes the format before six agents copy it.
 - 197 countries: the 193 UN members, plus Vatican City, Palestine, Taiwan and Kosovo.
 - Continents follow the UN list, so Russia is in Europe, and Turkey and Cyprus are in Asia.
-- About 80 countries have cars on Wikipedia. The rest get an empty `brands` list.
+- 63 countries have cars. The rest get an empty `brands` list, because their cars are foreign brands, were never
+  really sold, or have no clear years on Wikipedia.
 - At most 5 brands per country and 3 models per brand, best known first. Fewer is fine.
 - A brand goes under the country where it started. Volvo is Swedish and Mini is British, whoever owns them now.
 - Countries that are gone count as today's country. Lada is under Russia and Trabant is under Germany.
@@ -36,6 +37,8 @@ read about the country's car history even if it never built any.
 - Years come from the info box on each Wikipedia page, never from memory.
 - A model without pages for its generations gets an empty `generations` list, and then the window shows
   no generation buttons.
+- Only passenger cars, with SUVs and pickups. No trucks, buses, motorcycles, race cars or one-off show cars.
+- A small brand without a page per model gets one model that points to the brand's page.
 - One data file per continent in `cars-data/`, loaded with normal script tags. It's only text, so it stays light.
 - We save the lists ourselves: country, flag, brand, model, generation, years and the name of the Wikipedia
   page. The browser gets the text and photo from Wikipedia when a visitor opens a car.
@@ -69,17 +72,18 @@ read about the country's car history even if it never built any.
 ### Stop: you look at the site and say go
 
 ### Part 2: the swarm, six agents at the same time
-Each agent only edits the `brands` of its own countries. Nobody touches the pages, styles or `index.js`.
+Each agent collects the `brands` of its own countries in its own file, and one script puts them all in
+`cars-data/`. Nobody touches the pages, styles or `index.js`.
 All six need 1 to 4. Check for each: both data checks pass, and the agent reports what it wasn't sure about.
-- [ ] **5. Western and southern Europe:** Germany, France, Italy, UK, Spain and neighbours.
-- [ ] **6. Northern and eastern Europe:** Sweden, Czech Republic, Romania, Poland, Russia and neighbours.
-- [ ] **7. East Asia:** Japan, South Korea, North Korea, China, Taiwan, Mongolia.
-- [ ] **8. The rest of Asia:** India, Iran, Malaysia, Turkey, Vietnam and the others.
-- [ ] **9. North and South America.**
-- [ ] **10. Africa and Oceania.**
+- [x] **5. Western and southern Europe:** Germany, France, Italy, UK, Spain and neighbours.
+- [x] **6. Northern and eastern Europe:** Sweden, Czech Republic, Romania, Poland, Russia and neighbours.
+- [x] **7. East Asia:** Japan, South Korea, North Korea, China, Taiwan, Mongolia.
+- [x] **8. The rest of Asia:** India, Iran, Malaysia, Turkey, Vietnam and the others.
+- [x] **9. North and South America.**
+- [x] **10. Africa and Oceania.**
 
 ### Part 3: finish, one agent
-- [ ] **11. Check everything.** Run both checks on all the data, compare the years of 30 random cars with
+- [x] **11. Check everything.** Run both checks on all the data, compare the years of 30 random cars with
       Wikipedia, open every continent, and raise the `?v=` numbers.
       Needs 5 to 10. Check: no console errors, and every box under "What it should do" is ticked.
 

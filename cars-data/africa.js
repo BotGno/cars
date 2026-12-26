@@ -98,7 +98,30 @@ const africa = [
         flag: '🇪🇬',
         continent: 'africa',
         page: 'Automotive_industry_in_Egypt',
-        brands: []
+        brands: [
+            {
+                name: 'Nasr',
+                models: [
+                    {
+                        name: 'Sahin',
+                        years: '1991 to 2009',
+                        page: 'El_Nasr_Automotive_Manufacturing_Company',
+                        generations: []
+                    }
+                ]
+            },
+            {
+                name: 'Speranza',
+                models: [
+                    {
+                        name: 'A516',
+                        years: '2006 to 2010',
+                        page: 'Speranza_Motors',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Equatorial Guinea',
@@ -126,7 +149,19 @@ const africa = [
         flag: '🇪🇹',
         continent: 'africa',
         page: 'Ethiopia',
-        brands: []
+        brands: [
+            {
+                name: 'Holland Car',
+                models: [
+                    {
+                        name: 'DOCC',
+                        years: '2005 to 2010',
+                        page: 'Holland_Car',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Gabon',
@@ -147,7 +182,19 @@ const africa = [
         flag: '🇬🇭',
         continent: 'africa',
         page: 'Ghana',
-        brands: []
+        brands: [
+            {
+                name: 'Kantanka',
+                models: [
+                    {
+                        name: 'Onantefo',
+                        years: '2006 to today',
+                        page: 'Kantanka_Automobile',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Guinea',
@@ -175,7 +222,19 @@ const africa = [
         flag: '🇰🇪',
         continent: 'africa',
         page: 'Automotive_industry_in_Kenya',
-        brands: []
+        brands: [
+            {
+                name: 'Mobius',
+                models: [
+                    {
+                        name: 'II',
+                        years: '2014 to 2016',
+                        page: 'Mobius_Motors',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Lesotho',
@@ -238,7 +297,19 @@ const africa = [
         flag: '🇲🇦',
         continent: 'africa',
         page: 'Automotive_industry_in_Morocco',
-        brands: []
+        brands: [
+            {
+                name: 'Neo Motors',
+                models: [
+                    {
+                        name: 'Neo',
+                        years: '2023 to today',
+                        page: 'Neo_Motors',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Mozambique',
@@ -252,7 +323,19 @@ const africa = [
         flag: '🇳🇦',
         continent: 'africa',
         page: 'Namibia',
-        brands: []
+        brands: [
+            {
+                name: 'Uri',
+                models: [
+                    {
+                        name: 'Desert Runner',
+                        years: '2001 to today',
+                        page: 'URI_Purposely_Built_Vehicles',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Niger',
@@ -322,7 +405,41 @@ const africa = [
         flag: '🇿🇦',
         continent: 'africa',
         page: 'Automotive_industry_in_South_Africa',
-        brands: []
+        brands: [
+            {
+                name: 'Perana',
+                models: [
+                    {
+                        name: 'Cortina V6',
+                        years: '1967 to 1972',
+                        page: 'Basil_Green_Motors',
+                        generations: []
+                    }
+                ]
+            },
+            {
+                name: 'Ranger',
+                models: [
+                    {
+                        name: 'A',
+                        years: '1968 to 1973',
+                        page: 'Ranger_(automobile)',
+                        generations: []
+                    }
+                ]
+            },
+            {
+                name: 'Protea',
+                models: [
+                    {
+                        name: 'Protea',
+                        years: '1957 to 1958',
+                        page: 'Protea_(car)',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'South Sudan',
@@ -336,7 +453,19 @@ const africa = [
         flag: '🇸🇩',
         continent: 'africa',
         page: 'Sudan',
-        brands: []
+        brands: [
+            {
+                name: 'Giad',
+                models: [
+                    {
+                        name: 'Pickup',
+                        years: '2000 to 2008',
+                        page: 'Giad_Auto',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Tanzania',
@@ -357,7 +486,19 @@ const africa = [
         flag: '🇹🇳',
         continent: 'africa',
         page: 'Tunisia',
-        brands: []
+        brands: [
+            {
+                name: 'Wallyscar',
+                models: [
+                    {
+                        name: 'Izis',
+                        years: '2008 to 2014',
+                        page: 'Wallyscar',
+                        generations: []
+                    }
+                ]
+            }
+        ]
     },
     {
         name: 'Uganda',

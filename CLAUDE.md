@@ -25,13 +25,13 @@ Static car-history site. Shared beginner project, several people push to it.
 - No `/tdd` here: the site is mostly layout and has no test setup.
 - Run `.claude/check.sh` (checks every script), then `python3 -m http.server 8000` and open the pages you
   changed. Done means no console errors.
+- After changing `cars-data/`, run `node .claude/check-wiki.js` too. The rules for what goes in are in
+  `docs/specs/all-countries.md`.
 
 # Deploy
 Every push to `main` goes live, including this file. Work on a branch; no secrets in the repo.
 
 # Next up
-- Cars for the countries in `cars-data/`. The rules and tasks are in `docs/specs/all-countries.md`.
-  After changing pages there, run `node .claude/check-wiki.js` too.
 - Build `cars.html`, `news.html` and `contact.html`. Add each one to the menu on every page when it's done.
 
 # Known bugs (delete when fixed)
