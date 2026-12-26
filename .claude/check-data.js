@@ -51,16 +51,17 @@ function checkYears(years, where) {
     }
 }
 
-function checkModel(model, where) {
-    checkText(model, ['name', 'years', 'page'], where);
-    checkYears(model.years, where);
-    checkPage(model.page, where);
+// A model and a generation have the same three fields.
+function checkCar(car, where) {
+    checkText(car, ['name', 'years', 'page'], where);
+    checkYears(car.years, where);
+    checkPage(car.page, where);
+}
 
+function checkModel(model, where) {
+    checkCar(model, where);
     checkList(model, 'generations', where).forEach(generation => {
-        const generationWhere = `${where} ${generation.name}`;
-        checkText(generation, ['name', 'years', 'page'], generationWhere);
-        checkYears(generation.years, generationWhere);
-        checkPage(generation.page, generationWhere);
+        checkCar(generation, `${where} ${generation.name}`);
     });
 }
 

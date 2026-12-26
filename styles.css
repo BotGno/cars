@@ -12,6 +12,8 @@
     --purple-dark: #1a0029;
     --purple-border: rgba(111, 0, 255, 0.3);
     --muted-text: #c9c9d6;
+    --red: #ff003c;
+    --panel: #11121d;
     color-scheme: dark;
 }
 
@@ -118,7 +120,6 @@ main {
     text-align: center;
 }
 
-/* Sits behind the page. Hiding what sticks out stops the page from scrolling sideways. */
 .small-btn {
     min-height: 40px;
     padding: 8px 14px;
@@ -135,6 +136,7 @@ main {
     background: var(--purple);
 }
 
+/* Sits behind the page. Hiding what sticks out stops the page from scrolling sideways. */
 .particles {
     position: fixed;
     inset: 0;
@@ -281,7 +283,7 @@ main {
     left: calc(50% - 2px);
     width: 4px;
     height: 17%;
-    background: #ff003c;
+    background: var(--red);
     border-radius: 2px;
 }
 
@@ -310,61 +312,110 @@ main {
 }
 
 .country {
-    text-align: center;
+    margin-bottom: 40px;
     animation: appear 0.4s ease-out;
 }
 
-.country-name {
-    margin: 0 0 14px;
-    font-size: 1.5rem;
-}
-
-.about-btn {
-    margin-bottom: 24px;
-}
-
-.car-row {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+.country-header {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.country-name {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.1;
+}
+
+.brand-panel {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.brand-list {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0;
+    background: #0b0c14;
+}
+
+.brand-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 22px;
+    color: var(--muted-text);
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.brand-btn:hover,
+.brand-btn[aria-pressed="true"] {
+    color: #fff;
+}
+
+.brand-btn[aria-pressed="true"] {
+    background: var(--panel);
+    box-shadow: inset 4px 0 var(--red);
+}
+
+.brand-btn:focus-visible {
+    outline-offset: -3px; /* the panel cuts off what sticks out */
+}
+
+.brand-count {
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+.model-list {
+    padding: 10px 30px 22px;
+}
+
+.model {
+    padding: 20px 0;
+}
+
+.model + .model {
+    border-top: 1px solid #2a2b3d;
+}
+
+.model-btn {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
     width: 100%;
-    padding: 12px 26px;
+    padding: 0;
     color: #fff;
     background: none;
     border: none;
-    border-top: 1px solid var(--purple-border);
     font: inherit;
     text-align: left;
     cursor: pointer;
 }
 
-.car-row:last-child {
-    border-bottom: 1px solid var(--purple-border);
-}
-
-/* The purple light that sweeps in behind a row */
-.car-row::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(90deg, rgba(135, 0, 245, 0.6), rgba(68, 0, 255, 0.1));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-}
-
-.car-row:hover::after,
-.car-row:focus-visible::after {
-    transform: scaleX(1);
-}
-
-.car-name {
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
+.model-name {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
     font-weight: bold;
     line-height: 1.1;
+}
+
+.model-btn:hover .model-name {
+    text-decoration: underline 3px var(--red);
+    text-underline-offset: 6px;
 }
 
 .car-years {
@@ -372,8 +423,30 @@ main {
     color: var(--muted-text);
 }
 
-.car-row .car-years {
-    text-align: right;
+.model-btn .car-years {
+    white-space: nowrap;
+}
+
+.model-generations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 13px;
+}
+
+.model-generation-btn {
+    padding: 7px 12px;
+    color: #e3e3ee;
+    background: #222337;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.model-generation-btn:hover {
+    background: var(--purple);
 }
 
 .country-note {
@@ -484,35 +557,28 @@ main {
 
 .car-window {
     box-sizing: border-box;
-    width: min(560px, 100vw);
+    width: min(560px, calc(100vw - 24px));
     max-width: none;
-    height: 100vh;
-    height: 100dvh; /* leaves room for the phone's address bar */
-    max-height: none;
-    margin: 0 0 0 auto;
+    max-height: 90vh;
+    max-height: 90dvh; /* leaves room for the phone's address bar */
+    margin: 5vh auto auto; /* a fixed top, so the card doesn't jump when the text loads */
     padding: 0;
     color: #fff;
     background: rgba(15, 15, 26, 0.95);
-    border: none;
-    border-left: 3px solid var(--purple);
+    border: 1px solid var(--purple);
+    border-radius: 16px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent; /* a grey bar would cover the round corners */
     overscroll-behavior: contain;
 }
 
 .car-window[open] {
-    animation: slide-in 0.3s ease-out;
-}
-
-@keyframes slide-in {
-    from { transform: translateX(100%); }
+    animation: appear 0.3s ease-out;
 }
 
 .car-window::backdrop {
     background: rgba(0, 0, 0, 0.5);
-}
-
-.car-window-content {
-    min-height: 100%;
 }
 
 /* Stays in the corner while the text scrolls. The bottom margin lets the photo slide under it. */
@@ -623,15 +689,29 @@ main {
         overflow-y: auto;
     }
 
-    /* The model name gets its own line, with the brand and years under it */
-    .car-row {
-        grid-template-columns: 1fr auto;
-        padding: 12px 6px;
+    /* The brands go above the models. They wrap, so none of them is hidden. */
+    .brand-panel {
+        grid-template-columns: 1fr;
     }
 
-    .car-name {
-        grid-column: 1 / -1;
-        grid-row: 1;
+    .brand-list {
+        flex-flow: row wrap;
+        padding: 0;
+    }
+
+    .brand-btn {
+        flex: none;
+        gap: 8px;
+        padding: 15px 16px;
+        font-size: 1.1rem;
+    }
+
+    .brand-btn[aria-pressed="true"] {
+        box-shadow: inset 0 -3px var(--red);
+    }
+
+    .model-list {
+        padding: 4px 18px 16px;
     }
 }
 

@@ -1,7 +1,7 @@
-// Home page only: the continent dials, the country buttons, the car rows and the car window.
+// Home page only: the continent dials, the country buttons, the brands with their models, and the car window.
 // The countries and cars themselves are in the cars-data folder, one file per continent.
 
-function createElement(tag, className, text) {
+function createElement(tag, className, text = '') {
     const element = document.createElement(tag);
     element.className = className;
     element.textContent = text;
@@ -15,43 +15,80 @@ function createButton(className, text) {
 }
 
 // Lights up the picked button of a group and turns the others off.
-function markPicked(buttons, picked) {
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === picked)));
+function markPicked(group, picked) {
+    group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === picked)));
 }
 
 // ---------- Continents, countries and their cars ----------
 
 const countries = [...africa, ...asia, ...europe, ...northAmerica, ...oceania, ...southAmerica];
 
-const dialButtons = document.querySelectorAll('.dial-btn');
+const dials = document.querySelector('.dials');
 const countryButtons = document.getElementById('country-buttons');
 const countryView = document.getElementById('country-view');
 const countryNote = document.getElementById('country-note');
 
-function createCarRow(brand, model) {
-    const row = createButton('car-row', '');
-    row.append(
-        createElement('span', 'car-brand', brand.name),
-        createElement('span', 'car-name', model.name),
+function createModel(brand, model) {
+    const item = createElement('div', 'model');
+    const openButton = createButton('model-btn');
+    openButton.append(
+        createElement('span', 'model-name', model.name),
         createElement('span', 'car-years', model.years)
     );
-    row.addEventListener('click', () => openModel(brand, model));
-    return row;
+    openButton.addEventListener('click', () => openModel(brand, model));
+    item.append(openButton);
+
+    if (model.generations.length > 0) {
+        const list = createElement('div', 'model-generations');
+        model.generations.forEach(generation => {
+            const button = createButton('model-generation-btn', generation.name);
+            button.title = generation.years;
+            button.addEventListener('click', () => openModel(brand, model, generation));
+            list.append(button);
+        });
+        item.append(list);
+    }
+    return item;
+}
+
+// The brands of a country next to the models of the picked brand.
+function createBrandPanel(brands) {
+    const panel = createElement('div', 'brand-panel');
+    const brandList = createElement('div', 'brand-list');
+    const modelList = createElement('div', 'model-list');
+
+    function showBrand(brand, button) {
+        markPicked(brandList, button);
+        modelList.replaceChildren(...brand.models.map(model => createModel(brand, model)));
+    }
+
+    const buttons = brands.map(brand => {
+        const button = createButton('brand-btn', brand.name);
+        button.append(createElement('span', 'brand-count', String(brand.models.length)));
+        button.addEventListener('click', () => showBrand(brand, button));
+        return button;
+    });
+    brandList.append(...buttons);
+    showBrand(brands[0], buttons[0]);
+    panel.append(brandList, modelList);
+    return panel;
 }
 
 function createCountry(country) {
-    const section = createElement('section', 'country', '');
-    const aboutButton = createButton('small-btn about-btn', `About ${country.name}`);
+    const section = createElement('section', 'country');
+    const header = createElement('div', 'country-header');
+    const aboutButton = createButton('small-btn', `About ${country.name}`);
     aboutButton.addEventListener('click', () => openCountry(country));
-    section.append(createElement('h2', 'country-name', `${country.flag} ${country.name}`), aboutButton);
-    country.brands.forEach(brand => {
-        brand.models.forEach(model => section.append(createCarRow(brand, model)));
-    });
+    header.append(createElement('h2', 'country-name', `${country.flag} ${country.name}`), aboutButton);
+    section.append(header);
+    if (country.brands.length > 0) {
+        section.append(createBrandPanel(country.brands));
+    }
     return section;
 }
 
 function showCountry(country, button) {
-    markPicked(countryButtons.querySelectorAll('button'), button);
+    markPicked(countryButtons, button);
     countryView.replaceChildren(createCountry(country));
     countryNote.textContent = country.brands.length > 0 ? '' : `No cars from ${country.name} yet.`;
 }
@@ -63,7 +100,7 @@ function createCountryButton(country) {
 }
 
 function showContinent(dial) {
-    markPicked(dialButtons, dial);
+    markPicked(dials, dial);
 
     const found = countries.filter(country => country.continent === dial.dataset.continent);
     const withCars = found.filter(country => country.brands.length > 0);
@@ -75,8 +112,8 @@ function showContinent(dial) {
     showCountry(sorted[0], buttons[0]);
 }
 
-dialButtons.forEach(button => {
-    button.addEventListener('click', () => showContinent(button));
+dials.querySelectorAll('button').forEach(dial => {
+    dial.addEventListener('click', () => showContinent(dial));
 });
 showContinent(document.querySelector('[data-continent="europe"]'));
 
@@ -169,7 +206,7 @@ async function showEntry(entry) {
 function createGenerationButton(label, entry) {
     const button = createButton('small-btn', label);
     button.addEventListener('click', () => {
-        markPicked(generationButtons.querySelectorAll('button'), button);
+        markPicked(generationButtons, button);
         showEntry(entry);
     });
     return button;
@@ -188,28 +225,35 @@ function openCountry(country) {
     openCarWindow({ title: country.name, years: '', page: country.page });
 }
 
-function openModel(brand, model) {
+// Starts on the overview, or on a generation when the visitor picked one.
+function openModel(brand, model, pickedGeneration) {
     const modelTitle = `${brand.name} ${model.name}`;
-    const overview = { title: modelTitle, years: model.years, page: model.page };
-    const overviewButton = createGenerationButton('Overview', overview);
+    let firstEntry = { title: modelTitle, years: model.years, page: model.page };
+    let firstButton = createGenerationButton('Overview', firstEntry);
+    const buttons = [firstButton];
 
-    carPhoto.classList.remove('car-window-photo-whole');
-    generationButtons.replaceChildren();
-    // Without generations there is nothing to switch to, so the Overview button isn't needed either.
-    if (model.generations.length > 0) {
-        generationButtons.append(overviewButton);
-    }
     model.generations.forEach(generation => {
         const entry = {
             title: `${modelTitle} ${generation.name}`,
             years: generation.years,
             page: generation.page
         };
-        generationButtons.append(createGenerationButton(generation.name, entry));
+        const button = createGenerationButton(generation.name, entry);
+        buttons.push(button);
+        if (generation === pickedGeneration) {
+            firstEntry = entry;
+            firstButton = button;
+        }
     });
 
-    markPicked(generationButtons.querySelectorAll('button'), overviewButton);
-    openCarWindow(overview);
+    carPhoto.classList.remove('car-window-photo-whole');
+    generationButtons.replaceChildren();
+    // Without generations there is nothing to switch to, so the Overview button isn't needed either.
+    if (model.generations.length > 0) {
+        generationButtons.append(...buttons);
+        markPicked(generationButtons, firstButton);
+    }
+    openCarWindow(firstEntry);
 }
 
 document.getElementById('car-window-close').addEventListener('click', () => carWindow.close());
